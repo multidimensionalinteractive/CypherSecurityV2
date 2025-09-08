@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CypherSecurity.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CypherSecurity.ViewModels"
+             Title="Dashboard"
+             BackgroundColor="#0a0a0f">
+    
+    <ContentPage.BindingContext>
+        <vm:DashboardViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Label Grid.Row="0" 
+                   Text="CypherSecurity Dashboard" 
+                   Style="{StaticResource CyberTitleStyle}" />
+
+            <!-- Status Cards -->
+            <Grid Grid.Row="1" ColumnSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Protection Status Card -->
+                <Border Grid.Column="0" 
+                        Style="{StaticResource CyberStatusCardStyle}">
+                    <Grid Padding="15" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        
+                        <Ellipse Grid.Row="0" 
+                                 Fill="#00ff88" 
+                                 WidthRequest="40" 
+                                 HeightRequest="40" 
+                                 HorizontalOptions="Center" />
+                        
+                        <Label Grid.Row="1" 
+                               Text="System Protected" 
+                               Style="{StaticResource CyberSubtitleStyle}" />
+                        
+                        <Label Grid.Row="2" 
+                               Text="{Binding ProtectionStatus}" 
+                               Style="{StaticResource CyberDataStyle}" />
+                    </Grid>
+                </Border>
+
+                <!-- Threats Blocked Card -->
+                <Border Grid.Column="1" 
+                        Style="{StaticResource CyberStatusCardStyle}">
+                    <Grid Padding="15" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        
+                        <Label Grid.Row="0" 
+                               Text="{Binding ThreatsBlocked}" 
+                               Style="{StaticResource ThreatNumberStyle}" />
+                        
+                        <Label Grid.Row="1" 
+                               Text="Threats Blocked" 
+                               Style="{StaticResource CyberSubtitleStyle}" />
+                        
+                        <Label Grid.Row="2" 
+                               Text="Last 24 hours" 
+                               Style="{StaticResource CyberDataStyle}"
+                               TextColor="#cccccc" />
+                    </Grid>
+                </Border>
+
+                <!-- Last Scan Card -->
+                <Border Grid.Column="2" 
+                        Style="{StaticResource CyberStatusCardStyle}">
+                    <Grid Padding="15" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        
+                        <Label Grid.Row="0" 
+                               Text="🛡️" 
+                               FontSize="24" 
+                               HorizontalOptions="Center" />
+                        
+                        <Label Grid.Row="1" 
+                               Text="Last Scan" 
+                               Style="{StaticResource CyberSubtitleStyle}" />
+                        
+                        <Label Grid.Row="2" 
+                               Text="{Binding LastScanTime}" 
+                               Style="{StaticResource CyberDataStyle}" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Scan Controls -->
+            <Grid Grid.Row="2" ColumnSpacing="10" HorizontalOptions="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" 
+                        Text="{Binding QuickScanButtonText}" 
+                        Style="{StaticResource CyberButtonStyle}"
+                        FontSize="14" 
+                        HeightRequest="50" 
+                        Command="{Binding QuickScanCommand}"
+                        WidthRequest="120" />
+
+                <Button Grid.Column="1" 
+                        Text="{Binding FullScanButtonText}" 
+                        Style="{StaticResource CyberButtonStyle}"
+                        FontSize="14" 
+                        HeightRequest="50" 
+                        Command="{Binding FullScanCommand}"
+                        WidthRequest="120" />
+
+                <Button Grid.Column="2" 
+                        Text="{Binding UpdateButtonText}" 
+                        BackgroundColor="#4a90e2" 
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="13" 
+                        CornerRadius="25"
+                        HeightRequest="50" 
+                        Command="{Binding UpdateEngineCommand}"
+                        WidthRequest="130"
+                        IsEnabled="{Binding CanUpdateEngine}" />
+            </Grid>
+
+            <!-- Scan Progress Section -->
+            <Border Grid.Row="3" 
+                    Style="{StaticResource CyberStatusCardStyle}"
+                    IsVisible="{Binding IsScanning}">
+                <Grid Padding="15" RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" 
+                           Text="🔍 Scanning in Progress" 
+                           Style="{StaticResource CyberSubtitleStyle}"
+                           FontSize="18" />
+
+                    <Label Grid.Row="1" 
+                           Text="{Binding CurrentScanFile}" 
+                           Style="{StaticResource CyberDataStyle}"
+                           FontSize="14"
+                           LineBreakMode="TailTruncation" />
+
+                    <ProgressBar Grid.Row="2" 
+                                 Progress="{Binding ScanProgress}" 
+                                 ProgressColor="#00ff88" 
+                                 BackgroundColor="#333333"
+                                 HeightRequest="8" />
+
+                    <Label Grid.Row="3" 
+                           Text="{Binding ScanProgressText}" 
+                           Style="{StaticResource CyberDataStyle}"
+                           FontSize="12"
+                           HorizontalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Threat Activity Log -->
+            <Border Grid.Row="4" 
+                    Style="{StaticResource ActivityLogStyle}"
+                    Margin="0,20,0,0">
+                <Grid Padding="20" RowSpacing="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" 
+                           Text="Recent Threat Activity" 
+                           Style="{StaticResource CyberTitleStyle}"
+                           FontSize="20" />
+
+                    <CollectionView Grid.Row="1" 
+                                    ItemsSource="{Binding ThreatActivities}" 
+                                    BackgroundColor="Transparent">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="0,10" ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Ellipse Grid.Column="0" 
+                                             Fill="{Binding StatusColor}" 
+                                             WidthRequest="12" 
+                                             HeightRequest="12" 
+                                             VerticalOptions="Center" />
+
+                                    <StackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding Description}" 
+                                               TextColor="White" 
+                                               FontSize="14" />
+                                        <Label Text="{Binding Timestamp}" 
+                                               TextColor="#cccccc" 
+                                               FontSize="12" />
+                                    </StackLayout>
+
+                                    <Label Grid.Column="2" 
+                                           Text="{Binding Action}" 
+                                           TextColor="#00ff88" 
+                                           FontSize="12" 
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

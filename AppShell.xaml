@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CypherSecurity.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:CypherSecurity.Views"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#0a0a0f"
+    Shell.FlyoutHeaderBehavior="CollapseOnScroll">
+
+    <!-- Flyout Header -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#1a1a2e" Padding="20" HeightRequest="180">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            
+            <Label Grid.Row="0" 
+                   Text="🛡️" 
+                   FontSize="48" 
+                   HorizontalOptions="Center" 
+                   TextColor="#00ff88" />
+            
+            <Label Grid.Row="1" 
+                   Text="CypherSecurity" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#00ff88" />
+            
+            <Label Grid.Row="2" 
+                   Text="Advanced Threat Protection" 
+                   FontSize="14" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="End" 
+                   TextColor="#cccccc" />
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Navigation Items -->
+    <FlyoutItem Title="Dashboard" Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" Route="dashboard" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Real-time Scan" Icon="scan.png">
+        <ShellContent ContentTemplate="{DataTemplate views:RealTimeScanPage}" Route="realtime-scan" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Threat Detection" Icon="threat.png">
+        <ShellContent ContentTemplate="{DataTemplate views:ThreatDetectionPage}" Route="threat-detection" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Firewall" Icon="firewall.png">
+        <ShellContent ContentTemplate="{DataTemplate views:FirewallPage}" Route="firewall" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Reports" Icon="reports.png">
+        <ShellContent ContentTemplate="{DataTemplate views:ReportsPage}" Route="reports" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Settings" Icon="settings.png">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" Route="settings" />
+    </FlyoutItem>
+
+    <!-- Custom Flyout Item Styles -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid BackgroundColor="Transparent" Padding="15,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                
+                <Image Grid.Column="0" 
+                       Source="{Binding Icon}" 
+                       WidthRequest="24" 
+                       HeightRequest="24" 
+                       VerticalOptions="Center" />
+                
+                <Label Grid.Column="1" 
+                       Text="{Binding Title}" 
+                       TextColor="White" 
+                       FontSize="16" 
+                       VerticalOptions="Center" 
+                       Margin="15,0,0,0" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+</Shell>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CypherSecurity.Views.ScanResultsPopup"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Scan Results"
+             BackgroundColor="#80000000">
+    
+    <!-- Semi-transparent overlay -->
+    <Grid>
+        <BoxView Color="#80000000" />
+        
+        <!-- Modal Dialog -->
+        <Border BackgroundColor="#1a1a2e" 
+                Stroke="#00ff88" 
+                StrokeThickness="2"
+                WidthRequest="400"
+                HeightRequest="300"
+                HorizontalOptions="Center" 
+                VerticalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+            
+            <Grid Padding="30" RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <Label Grid.Row="0" 
+                       Text="{Binding Title}" 
+                       FontSize="24" 
+                       FontAttributes="Bold" 
+                       TextColor="#00ff88" 
+                       HorizontalOptions="Center" />
+
+                <!-- Status Icon -->
+                <Label Grid.Row="1" 
+                       Text="{Binding StatusIcon}" 
+                       FontSize="48" 
+                       HorizontalOptions="Center" />
+
+                <!-- Message -->
+                <ScrollView Grid.Row="2">
+                    <Label Text="{Binding Message}" 
+                           FontSize="16" 
+                           TextColor="White" 
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </ScrollView>
+
+                <!-- Action Buttons -->
+                <StackLayout Grid.Row="3" 
+                           Orientation="Horizontal" 
+                           HorizontalOptions="Center"
+                           Spacing="15">
+                    
+                    <!-- View Report Button (only shown when report is available) -->
+                    <Button Text="📊 View Report" 
+                            BackgroundColor="#1a1a2e" 
+                            TextColor="#00ff88" 
+                            BorderColor="#00ff88"
+                            BorderWidth="2"
+                            FontAttributes="Bold" 
+                            CornerRadius="20" 
+                            WidthRequest="140"
+                            HeightRequest="40"
+                            IsVisible="{Binding ShowViewReportButton}"
+                            Command="{Binding ViewReportCommand}" />
+                    
+                    <!-- Close Button -->
+                    <Button Text="Close" 
+                            BackgroundColor="#00ff88" 
+                            TextColor="Black" 
+                            FontAttributes="Bold" 
+                            CornerRadius="20" 
+                            WidthRequest="120"
+                            HeightRequest="40"
+                            Command="{Binding CloseCommand}" />
+                </StackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

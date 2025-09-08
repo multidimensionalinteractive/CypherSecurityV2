@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CypherSecurity.Views.ReportsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Scan Reports"
+             BackgroundColor="#0a0a0f">
+
+    <Grid Padding="20" RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackLayout Grid.Row="0" Orientation="Horizontal" HorizontalOptions="SpaceBetween">
+            <Label Text="📊 Scan Reports" 
+                   FontSize="28" 
+                   FontAttributes="Bold"
+                   TextColor="#00ff88" 
+                   VerticalOptions="Center" />
+            
+            <Button Text="🔄 Refresh"
+                    BackgroundColor="#1a1a2e"
+                    TextColor="#00ff88"
+                    BorderColor="#00ff88"
+                    BorderWidth="1"
+                    CornerRadius="20"
+                    WidthRequest="100"
+                    HeightRequest="40"
+                    Command="{Binding RefreshCommand}" />
+        </StackLayout>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator Grid.Row="1" 
+                          IsVisible="{Binding IsLoading}"
+                          IsRunning="{Binding IsLoading}"
+                          Color="#00ff88"
+                          WidthRequest="30"
+                          HeightRequest="30"
+                          HorizontalOptions="Center" />
+
+        <!-- Reports List -->
+        <ScrollView Grid.Row="2" IsVisible="{Binding HasReports}">
+            <CollectionView ItemsSource="{Binding Reports}" 
+                           BackgroundColor="Transparent"
+                           ItemSpacing="15">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15" BackgroundColor="#1a1a2e" Margin="0,5">
+                            <Border BackgroundColor="#1a1a2e" 
+                                    Stroke="#333"
+                                    StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                
+                                <Grid Padding="15" RowSpacing="10">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Header Row -->
+                                    <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                                        <Label Text="{Binding ScanTypeDisplayName}" 
+                                               FontSize="18" 
+                                               FontAttributes="Bold"
+                                               TextColor="#00ff88" />
+                                        
+                                        <Border BackgroundColor="{Binding StatusColor}"
+                                                Padding="8,2"
+                                                VerticalOptions="Center">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="10" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding StatusDisplay}" 
+                                                   FontSize="12" 
+                                                   TextColor="Black"
+                                                   FontAttributes="Bold" />
+                                        </Border>
+                                    </StackLayout>
+
+                                    <!-- Timestamp -->
+                                    <Label Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding Timestamp, StringFormat='{0:MM/dd/yyyy HH:mm}'}"
+                                           FontSize="14"
+                                           TextColor="#888"
+                                           VerticalOptions="Center" />
+
+                                    <!-- Stats Row -->
+                                    <StackLayout Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="20">
+                                        <Label FontSize="14" TextColor="White">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="📁 " FontSize="12" />
+                                                    <Span Text="{Binding TotalFilesScanned}" FontAttributes="Bold" />
+                                                    <Span Text=" files scanned" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        
+                                        <Label FontSize="14" TextColor="White">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="⏱️ " FontSize="12" />
+                                                    <Span Text="{Binding DurationDisplay}" FontAttributes="Bold" />
+                                                    <Span Text=" duration" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </StackLayout>
+
+                                    <!-- Threats Row (if any) -->
+                                    <Label Grid.Row="2" Grid.ColumnSpan="2" 
+                                           IsVisible="{Binding ThreatCount, Converter={StaticResource IntToBoolConverter}}"
+                                           FontSize="14" TextColor="#ff4444">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="⚠️ " FontSize="12" />
+                                                <Span Text="{Binding ThreatCount}" FontAttributes="Bold" />
+                                                <Span Text=" threat(s) found" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Action Buttons -->
+                                    <StackLayout Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10">
+                                        <Button Text="👁️ View Details"
+                                                BackgroundColor="#00ff88"
+                                                TextColor="Black"
+                                                FontSize="12"
+                                                CornerRadius="15"
+                                                WidthRequest="120"
+                                                HeightRequest="30"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ViewReportCommand}"
+                                                CommandParameter="{Binding}" />
+                                        
+                                        <Button Text="🗑️ Delete"
+                                                BackgroundColor="#ff4444"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                CornerRadius="15"
+                                                WidthRequest="80"
+                                                HeightRequest="30"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteReportCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </StackLayout>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <!-- Empty State -->
+        <StackLayout Grid.Row="2" 
+                    IsVisible="{Binding HasReports, Converter={StaticResource InvertedBoolConverter}}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center"
+                    Spacing="20">
+            
+            <Label Text="📊" 
+                   FontSize="72" 
+                   HorizontalOptions="Center"
+                   Opacity="0.3" />
+            
+            <Label Text="No scan reports found" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   TextColor="#888" 
+                   HorizontalOptions="Center" />
+            
+            <Label Text="Run a Quick Scan or Full Scan to generate reports" 
+                   FontSize="16" 
+                   TextColor="#666" 
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </StackLayout>
+    </Grid>
+</ContentPage>
