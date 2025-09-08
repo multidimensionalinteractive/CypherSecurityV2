@@ -9,7 +9,7 @@ namespace CypherSecurity.ViewModels;
 public class RealTimeScanViewModel : BaseViewModel
 {
     private readonly IClamAVService _clamAVService;
-    private CancellationTokenSource _cancellationTokenSource;
+    private CancellationTokenSource? _cancellationTokenSource;
     private DateTime _scanStartTime;
     private int _totalFilesToScan;
 

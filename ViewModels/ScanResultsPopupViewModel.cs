@@ -5,11 +5,10 @@ namespace CypherSecurity.ViewModels;
 
 public class ScanResultsPopupViewModel : BaseViewModel
 {
-    private string _title;
-    private string _message;
-    private string _statusIcon;
+    private string _title = string.Empty;
+    private string _message = string.Empty;
+    private string _statusIcon = string.Empty;
     private bool _showViewReportButton;
-    private ScanReport? _scanReport;
 
     public string Title
     {
@@ -46,7 +45,6 @@ public class ScanResultsPopupViewModel : BaseViewModel
         CloseCommand = new Command(closeAction);
         ViewReportCommand = new Command(async () => await ViewReportAsync());
         
-        _scanReport = scanReport;
         ShowViewReportButton = scanReport != null;
     }
 

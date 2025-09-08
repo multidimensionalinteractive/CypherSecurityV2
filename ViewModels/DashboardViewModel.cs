@@ -9,7 +9,7 @@ public class DashboardViewModel : BaseViewModel
 {
     private readonly IClamAVService _clamAVService;
     private readonly IReportService _reportService;
-    private CancellationTokenSource _cancellationTokenSource;
+    private CancellationTokenSource? _cancellationTokenSource;
     private string _protectionStatus = "Active Protection Enabled";
     private int _threatsBlocked = 0;
     private string _lastScanTime = "Never";

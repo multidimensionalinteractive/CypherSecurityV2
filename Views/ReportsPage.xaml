@@ -13,14 +13,21 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <StackLayout Grid.Row="0" Orientation="Horizontal" HorizontalOptions="SpaceBetween">
-            <Label Text="📊 Scan Reports" 
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0"
+                   Text="📊 Scan Reports" 
                    FontSize="28" 
                    FontAttributes="Bold"
                    TextColor="#00ff88" 
                    VerticalOptions="Center" />
             
-            <Button Text="🔄 Refresh"
+            <Button Grid.Column="1"
+                    Text="🔄 Refresh"
                     BackgroundColor="#1a1a2e"
                     TextColor="#00ff88"
                     BorderColor="#00ff88"
@@ -29,7 +36,7 @@
                     WidthRequest="100"
                     HeightRequest="40"
                     Command="{Binding RefreshCommand}" />
-        </StackLayout>
+        </Grid>
 
         <!-- Loading indicator -->
         <ActivityIndicator Grid.Row="1" 
@@ -43,8 +50,7 @@
         <!-- Reports List -->
         <ScrollView Grid.Row="2" IsVisible="{Binding HasReports}">
             <CollectionView ItemsSource="{Binding Reports}" 
-                           BackgroundColor="Transparent"
-                           ItemSpacing="15">
+                           BackgroundColor="Transparent">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid Padding="15" BackgroundColor="#1a1a2e" Margin="0,5">
